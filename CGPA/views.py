@@ -90,7 +90,7 @@ def calculate_gpa(request):
             total_credits += cre_hours
             if total_credits > 0:
                 gpa=round(sub_cred/total_credits,2)
-    return render(request,"gpa.html",{
+    return render(request,"index.html",{
             "gpa":gpa}
             )
     
