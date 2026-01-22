@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CGPA Calculator</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h1>GPA Calculator UMW</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <!-- Django will add CSRF token here -->
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Marks Obtained</th>
+                    <th>Credit Hours</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="subjects-body">
+                <tr>
+                    <td>Subject 1</td>
+                    <td><input type="number" name="marks[]" placeholder="e.g. 85" ></td>
+                    <td><input type="number" name="credits[]" placeholder="3" ></td>
+                    <td><button type="button" class="delete-btn" onclick="deleteRow(this)">Delete</button></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="buttons">
+            <button type="button" class="add-btn" onclick="add_subject()">+ Add Subject</button>
+            <button type="submit" class="calc-btn">Calculate GPA</button>
+        </div>
+    </form>
+
+    <!-- CGPA RESULT -->
+    <div class="result-box">
+        <p>Your CGPA</p>
+        <h2>{{gpa}}</h2>
+    </div>
+
+</div>
+<script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
